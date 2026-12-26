@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Thí Nghiệm Ảo Vật Lí 11 – Bài 8: Mô tả sóng (KNTT)</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --steel: #2C5282;
+      --sky: #0EA5E9;
+      --sky-light: #E0F2FE;
+      --red: #EF4444;
+      --red-light: #FEE2E2;
+      --emerald: #10B981;
+      --emerald-light: #D1FAE5;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(27, 54, 93, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      box-shadow: 0 2px 12px rgba(27, 54, 93, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+
+    .badge-header {
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(14, 165, 233, 0.5);
+      color: #E0F2FE;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrapper {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .tabs-bar {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--steel);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky-light);
+      border-color: var(--sky);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 3px 8px rgba(27, 54, 93, 0.22);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Layout Grids */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .canvas-box {
+      width: 100%;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .canvas-h-lg { height: 400px; }
+    .canvas-h-md { height: 340px; }
+    .canvas-h-sm { height: 220px; }
+
+    @media (max-width: 640px) {
+      .canvas-h-lg { height: 310px; }
+      .canvas-h-md { height: 270px; }
+      .canvas-h-sm { height: 190px; }
+    }
+
+    /* Controls */
+    .control-group {
+      margin-bottom: 12px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .val-pill {
+      background: var(--sky-light);
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--sky);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: #FFFFFF;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 90px;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+      border-color: #94A3B8;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--steel);
+      border-color: var(--steel);
+    }
+
+    .btn-sky {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+    }
+
+    .btn-sky:hover {
+      background: #0284C7;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: #059669;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+    }
+
+    .btn-red:hover {
+      background: #DC2626;
+    }
+
+    .btn-active {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+    }
+
+    /* Toggle Checkboxes */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Info & Metric Boxes */
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .info-box.warning {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      border-left-color: var(--amber);
+      color: #92400E;
+    }
+
+    .info-box.success {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      border-left-color: var(--emerald);
+      color: #065F46;
+    }
+
+    .info-box.danger {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      border-left-color: var(--red);
+      color: #991B1B;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .metrics-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .metrics-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stopwatch-box {
+      background: #0F172A;
+      color: #38BDF8;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stopwatch-time {
+      font-family: 'Courier New', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .stopwatch-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--sky);
+      color: var(--navy);
+    }
+
+    .pill-btn.active {
+      background: var(--steel);
+      color: #FFFFFF;
+      border-color: var(--steel);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .small-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .formula-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" />
+          </svg>
+        </div>
+        <div>
+          <h1>Phòng Thí Nghiệm Ảo Vật Lí 11 – Bài 8: Mô tả sóng (KNTT)</h1>
+          <p>Bộ 5 mô phỏng thực nghiệm tương tác hỗ trợ dạy học theo kế hoạch bài dạy</p>
+        </div>
+      </div>
+      <span class="badge-header">Chương trình GDPT 2018 • Vật lí 11</span>
+    </div>
+  </header>
+
+  <nav class="nav-wrapper" aria-label="Chọn thí nghiệm">
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="1">1. Kênh tạo sóng mặt nước (HĐ 2.1)</button>
+      <button class="tab-btn" data-tab="2">2. Sự tạo thành sóng &amp; Lệch pha (HĐ 2.2)</button>
+      <button class="tab-btn" data-tab="3">3. Tần số nguồn &amp; Đồ thị (u–x) vs (u–t) (HĐ 2.3)</button>
+      <button class="tab-btn" data-tab="4">4. Dao động kí đo tần số sóng âm (HĐ 3 – Bài 2)</button>
+      <button class="tab-btn" data-tab="5">5. Ước lượng sóng nước gần bờ (HĐ 4 – Vận dụng)</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== TAB 1 ==================== -->
+    <section id="tab-1" class="tab-panel active">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Thí nghiệm Kênh tạo sóng mặt nước (Hình 8.1 &amp; 8.2)</span>
+            <span id="t1-status-badge" class="val-pill">Đang chạy (1x)</span>
+          </div>
+          <div class="canvas-box canvas-h-lg">
+            <canvas id="canvas-t1"></canvas>
+          </div>
+          <div class="info-box">
+            <strong>Quan sát trọng tâm:</strong> Khi đĩa quay D làm vật tạo sóng O dao động lên xuống, biến dạng mặt nước hình sin lan truyền từ O sang phải đến tấm chống phản xạ. Trong khi đó, vật nổi tại C chỉ <strong>dao động thẳng đứng tại chỗ quanh VTCB</strong>, không trôi theo sóng.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Bảng điều khiển &amp; Dụng cụ đo ảo</div>
+
+          <div class="btn-row">
+            <button id="t1-play-btn" class="btn btn-primary">⏸ Tạm dừng (Chụp ảnh)</button>
+            <button id="t1-slow-btn" class="btn">🐢 Quay chậm (0.25x)</button>
+            <button id="t1-reset-btn" class="btn">↺ Đặt lại</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="t1-floater">Chọn vật nổi tại vị trí C:</label>
+            <select id="t1-floater">
+              <option value="foam">Miếng xốp C (HĐ 2.1)</option>
+              <option value="bobber">Phao câu cá (HĐ 1)</option>
+              <option value="hyacinth">Đám bèo tây (HĐ 4)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Tần số nguồn f</span>
+              <span id="t1-f-val" class="val-pill">1.0 Hz</span>
+            </div>
+            <input id="t1-f" type="range" min="0.5" max="2.5" step="0.1" value="1.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Biên độ sóng A</span>
+              <span id="t1-a-val" class="val-pill">3.0 cm</span>
+            </div>
+            <input id="t1-a" type="range" min="1.0" max="5.0" step="0.2" value="3.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Tốc độ truyền sóng v</span>
+              <span id="t1-v-val" class="val-pill">25 cm/s</span>
+            </div>
+            <input id="t1-v" type="range" min="15" max="40" step="1" value="25" />
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input id="t1-show-guide" type="checkbox" checked />
+              <span>Hiện đường gióng quỹ đạo đứng tại C</span>
+            </label>
+            <label class="toggle-item">
+              <input id="t1-show-grid" type="checkbox" checked />
+              <span>Hiện lưới tọa độ (u – x) &amp; thước cm</span>
+            </label>
+            <label class="toggle-item">
+              <input id="t1-show-annot" type="checkbox" />
+              <span>Hiện chú thích Biên độ A, Bước sóng λ, Ngọn/Lõm</span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="stopwatch-box">
+            <div class="stopwatch-sub">
+              <span>Đồng hồ bấm giây ảo</span>
+              <span>Dao động tại C: <strong id="t1-osc-count">0</strong></span>
+            </div>
+            <div id="t1-sw-display" class="stopwatch-time">00.00 s</div>
+            <div class="btn-row" style="margin-bottom: 0;">
+              <button id="t1-sw-start" class="btn btn-emerald">▶ Bắt đầu</button>
+              <button id="t1-sw-stop" class="btn btn-red">⏹ Dừng</button>
+              <button id="t1-sw-reset" class="btn">↺ Đặt lại</button>
+            </div>
+          </div>
+
+          <button id="t1-toggle-truth" class="btn" style="width: 100%; margin-bottom: 8px;">👁 Hiện thông số thực để đối chiếu</button>
+          <div id="t1-truth-box" style="display: none;">
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Chu kì T = 1/f</div>
+                <div id="t1-true-T" class="metric-value">1.00 s</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Bước sóng λ = v/f</div>
+                <div id="t1-true-L" class="metric-value">25.0 cm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2 ==================== -->
+    <section id="tab-2" class="tab-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Mô phỏng sự tạo thành sóng &amp; Độ lệch pha (Hình 8.3a – d)</span>
+            <span id="t2-time-badge" class="val-pill">t = T (Hình 8.3d)</span>
+          </div>
+          <div class="canvas-box canvas-h-lg">
+            <canvas id="canvas-t2"></canvas>
+          </div>
+          <div id="t2-explain" class="info-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Điều khiển thời điểm &amp; Phân tích pha</div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Chọn nhanh thời điểm SGK (Hình 8.3):</span></div>
+            <div class="pill-group" id="t2-preset-btns">
+              <button class="pill-btn" data-t="0">t = 0</button>
+              <button class="pill-btn" data-t="0.25">t = T/4 (H8.3a)</button>
+              <button class="pill-btn" data-t="0.5">t = T/2 (H8.3b)</button>
+              <button class="pill-btn" data-t="0.75">t = 3T/4 (H8.3c)</button>
+              <button class="pill-btn active" data-t="1.0">t = T (H8.3d)</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="t2-play-btn" class="btn btn-primary">▶ Chạy chậm liên tục</button>
+            <button id="t2-reset-btn" class="btn">↺ Về t = 0</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Thời gian t (theo chu kì T)</span>
+              <span id="t2-t-val" class="val-pill">1.00 T</span>
+            </div>
+            <input id="t2-t-slider" type="range" min="0" max="2" step="0.01" value="1.00" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="control-group">
+            <div class="control-label"><span>Nhấn mạnh cặp điểm theo độ lệch pha:</span></div>
+            <div class="pill-group" id="t2-phase-btns" style="flex-direction: column;">
+              <button class="pill-btn active" data-phase="none" style="text-align: left;">• Không chọn (Xem tất cả O, M, N, P, Q)</button>
+              <button class="pill-btn" data-phase="quad" style="text-align: left;">• Vuông pha (π/2): M–N, N–P (cách nhau λ/4)</button>
+              <button class="pill-btn" data-phase="opp" style="text-align: left;">• Ngược pha (π): M–P, O–N (cách nhau λ/2)</button>
+              <button class="pill-btn" data-phase="same" style="text-align: left;">• Đồng pha (2π): O–Q (cách nhau λ) — trong M, N, P không có cặp đồng pha</button>
+            </div>
+          </div>
+
+          <div class="info-box warning">
+            <strong>Lưu ý nhận diện nhanh:</strong> Tại <em>t = T</em>, cả <strong>O</strong> và <strong>N</strong> đều ở VTCB (u = 0), nhưng mũi tên vận tốc màu đỏ của O hướng <strong>lên</strong> còn của N hướng <strong>xuống</strong> → O và N dao động <strong>ngược pha</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3 ==================== -->
+    <section id="tab-3" class="tab-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>So sánh trực quan Đồ thị (u – x) và Đồ thị (u – t)</span>
+            <span id="t3-status-badge" class="val-pill">Đang chạy</span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div class="small-label" style="color: var(--navy); font-size: 0.82rem; margin-bottom: 4px;">
+              1. Đồ thị li độ – khoảng cách u(x) tại thời điểm hiện tại (Đọc Bước sóng λ)
+            </div>
+            <div class="canvas-box canvas-h-sm">
+              <canvas id="canvas-t3-ux"></canvas>
+            </div>
+          </div>
+
+          <div>
+            <div class="small-label" style="color: var(--navy); font-size: 0.82rem; margin-bottom: 4px;">
+              2. Đồ thị li độ – thời gian u(t) của chính phần tử M (Đọc Chu kì T)
+            </div>
+            <div class="canvas-box canvas-h-sm">
+              <canvas id="canvas-t3-ut"></canvas>
+            </div>
+          </div>
+
+          <div class="formula-banner" id="t3-formula-banner">
+            λ = v · T = v / f &nbsp;⇒&nbsp; λ = 20 / 1.0 = 20.0 cm
+          </div>
+
+          <div class="metrics-grid-4">
+            <div class="metric-card">
+              <div class="metric-label">Tốc độ sóng v (môi trường)</div>
+              <div id="t3-m-v" class="metric-value">20 cm/s</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Tần số nguồn f</div>
+              <div id="t3-m-f" class="metric-value">1.0 Hz</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Chu kì sóng T</div>
+              <div id="t3-m-T" class="metric-value">1.00 s</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Bước sóng λ</div>
+              <div id="t3-m-L" class="metric-value" style="color: var(--red);">20.0 cm</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Khảo sát Bài 3 SGK &amp; Câu 2 PHT số 2</div>
+
+          <div class="btn-row">
+            <button id="t3-play-btn" class="btn btn-primary">⏸ Tạm dừng</button>
+            <button id="t3-reset-btn" class="btn">↺ Đặt lại</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="t3-medium">Môi trường truyền sóng (quy định v không đổi):</label>
+            <select id="t3-medium">
+              <option value="20">Nước yên lặng (v = 20 cm/s)</option>
+              <option value="40">Dây đàn hồi (v = 40 cm/s)</option>
+              <option value="12">Môi trường chậm (v = 12 cm/s)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Tần số nguồn f</span>
+              <span id="t3-f-val" class="val-pill">1.0 Hz</span>
+            </div>
+            <input id="t3-f" type="range" min="0.5" max="4.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="btn-row">
+            <button id="t3-f-up" class="btn btn-sky">×2 Tăng f lên 2 lần</button>
+            <button id="t3-f-down" class="btn">÷2 Giảm f đi 2 lần</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Biên độ sóng A</span>
+              <span id="t3-a-val" class="val-pill">3.0 cm</span>
+            </div>
+            <input id="t3-a" type="range" min="1.0" max="5.0" step="0.2" value="3.0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Vị trí điểm theo dõi M (x_M)</span>
+              <span id="t3-xm-val" class="val-pill">25 cm</span>
+            </div>
+            <input id="t3-xm" type="range" min="5" max="75" step="1" value="25" />
+          </div>
+
+          <div class="info-box">
+            <strong>Phân biệt nhanh hai đồ thị:</strong><br />
+            • Trục hoành là <strong>x (cm)</strong>: khoảng cách giữa 2 đỉnh sóng liên tiếp là <strong>Bước sóng λ</strong>.<br />
+            • Trục hoành là <strong>t (s)</strong>: khoảng cách giữa 2 đỉnh sóng liên tiếp là <strong>Chu kì T</strong>.<br />
+            • Trong cùng môi trường, <strong>v không đổi</strong>: tăng f lên 2 lần thì λ giảm đi 2 lần.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4 ==================== -->
+    <section id="tab-4" class="tab-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Màn hình Dao động kí điện tử (10 cột × 6 hàng)</span>
+            <span id="t4-scale-badge" class="val-pill">Thang thời gian: 1 ms/ô</span>
+          </div>
+          <div class="canvas-box canvas-h-md" style="background: #63B3ED; border-color: #2C5282;">
+            <canvas id="canvas-t4"></canvas>
+          </div>
+          <div class="metrics-grid" style="margin-top: 12px;">
+            <div class="metric-card">
+              <div class="metric-label">Khoảng cách 2 con trỏ đo (Δx)</div>
+              <div id="t4-dx-val" class="metric-value" style="color: var(--red);">3.00 ô</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Khoảng thời gian tương ứng (Δt)</div>
+              <div id="t4-dt-val" class="metric-value" style="color: var(--emerald);">3.00 ms</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <strong>Hướng dẫn thao tác:</strong> Kéo trực tiếp <strong>Con trỏ 1 (màu đỏ)</strong> và <strong>Con trỏ 2 (màu cam)</strong> trên màn hình dao động kí để căn vào 2 đỉnh sóng liên tiếp (1 chu kì) hoặc 3 đỉnh sóng (2 chu kì) nhằm đọc chính xác số ô.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Chế độ Dao động kí</div>
+
+          <div class="pill-group" id="t4-mode-btns">
+            <button class="pill-btn active" data-mode="sgk">Đề Bài 2 SGK (H8.4)</button>
+            <button class="pill-btn" data-mode="free">Tự do khám phá</button>
+            <button class="pill-btn" data-mode="quiz">Luyện tập ngẫu nhiên</button>
+          </div>
+
+          <div id="t4-sgk-panel">
+            <div class="info-box success">
+              <strong>Đề Bài 2 (SGK trang 35):</strong> Quan sát đồ thị (u – t) trên màn hình dao động kí. Biết mỗi cạnh ô vuông theo phương ngang ứng với <strong>1 ms</strong>. Tính chu kì T và tần số f của sóng âm.<br />
+              • 1 chu kì ứng với <strong>3 ô</strong> ⇒ T = 3 ms = 3 × 10⁻³ s.<br />
+              • Tần số: f = 1/T ≈ <strong>333,3 Hz</strong>.
+            </div>
+            <button id="t4-snap-sgk" class="btn btn-sky" style="width: 100%; margin-top: 10px;">📏 Căn tự động 2 con trỏ vào 1 chu kì (3 ô)</button>
+          </div>
+
+          <div id="t4-free-panel" style="display: none;">
+            <div class="control-group">
+              <label class="control-label" for="t4-timebase">Thang thời gian (ms/ô):</label>
+              <select id="t4-timebase">
+                <option value="0.5">0.5 ms / ô</option>
+                <option value="1" selected>1 ms / ô</option>
+                <option value="2">2 ms / ô</option>
+                <option value="5">5 ms / ô</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Tần số sóng âm f</span>
+                <span id="t4-f-val" class="val-pill">333 Hz</span>
+              </div>
+              <input id="t4-f" type="range" min="50" max="1000" step="1" value="333" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Biên độ hiển thị A</span>
+                <span id="t4-a-val" class="val-pill">1.8 ô</span>
+              </div>
+              <input id="t4-a" type="range" min="0.6" max="2.5" step="0.1" value="1.8" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Dịch pha ngang</span>
+                <span id="t4-ph-val" class="val-pill">0°</span>
+              </div>
+              <input id="t4-ph" type="range" min="0" max="360" step="5" value="0" />
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Chu kì T</div>
+                <div id="t4-free-T" class="metric-value">3.00 ms</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Số ô / 1 chu kì</div>
+                <div id="t4-free-div" class="metric-value">3.00 ô</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="t4-quiz-panel" style="display: none;">
+            <button id="t4-new-quiz" class="btn btn-sky" style="width: 100%; margin-bottom: 10px;">🎲 Sinh bài tập ngẫu nhiên mới</button>
+            <div class="input-row-2">
+              <div>
+                <label class="small-label" for="t4-in-T">Nhập chu kì T (ms)</label>
+                <input id="t4-in-T" type="number" step="0.1" placeholder="VD: 4.0" />
+              </div>
+              <div>
+                <label class="small-label" for="t4-in-f">Nhập tần số f (Hz)</label>
+                <input id="t4-in-f" type="number" step="0.1" placeholder="VD: 250" />
+              </div>
+            </div>
+            <button id="t4-check-quiz" class="btn btn-primary" style="width: 100%;">✔ Kiểm tra kết quả</button>
+            <div id="t4-quiz-feedback" style="margin-top: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5 ==================== -->
+    <section id="tab-5" class="tab-panel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>Thực nghiệm ước lượng sóng nước gần bờ (HĐ 4 – Vận dụng)</span>
+            <span id="t5-scene-badge" class="val-pill">Bối cảnh: Sóng vừa</span>
+          </div>
+          <div class="canvas-box canvas-h-lg">
+            <canvas id="canvas-t5"></canvas>
+          </div>
+          <div class="info-box warning">
+            <strong>Lưu ý an toàn:</strong> Trong thực tế chỉ quan sát và bấm giờ từ vị trí trên bờ an toàn, tuyệt đối không lội xuống nước.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Quy trình đo thực nghiệm (3 bước)</div>
+
+          <div class="control-group">
+            <label class="control-label" for="t5-preset">Chọn bối cảnh sóng:</label>
+            <select id="t5-preset">
+              <option value="calm">Biển êm</option>
+              <option value="medium" selected>Sóng vừa</option>
+              <option value="lake">Hồ lớn có gió</option>
+              <option value="random">Tạo ngẫu nhiên</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Khoảng cách 2 cọc mốc s (A → B)</span>
+              <span id="t5-s-val" class="val-pill">12 m</span>
+            </div>
+            <input id="t5-s" type="range" min="6" max="20" step="1" value="12" />
+          </div>
+
+          <label class="toggle-item" style="margin-bottom: 10px;">
+            <input id="t5-mark-crest" type="checkbox" checked />
+            <span>Đánh dấu 1 ngọn sóng màu vàng để dễ theo dõi A → B</span>
+          </label>
+
+          <div class="divider"></div>
+
+          <!-- Bước 1 -->
+          <div class="control-group">
+            <div class="control-label">
+              <span>Bước 1: Đo chu kì T tại Cọc A</span>
+              <span id="t5-step1-time" class="val-pill">0.00 s</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--steel); margin-bottom: 6px; font-weight: 600;">
+              Số ngọn sóng đã đếm: <strong id="t5-n-crests" style="color: var(--red);">0</strong>
+              &nbsp;→&nbsp; Số chu kì: <strong id="t5-n-periods" style="color: var(--emerald);">0</strong> (N − 1)
+            </div>
+            <div class="btn-row" style="margin-bottom: 4px;">
+              <button id="t5-hit-a" class="btn btn-sky">⏱ Bấm khi ngọn sóng chạm Cọc A</button>
+              <button id="t5-reset-a" class="btn" style="flex: 0 0 auto; min-width: 70px;">↺ Lại</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Bước 2 -->
+          <div class="control-group">
+            <div class="control-label">
+              <span>Bước 2: Đo tốc độ v từ Cọc A đến Cọc B</span>
+              <span id="t5-step2-time" class="val-pill">0.00 s</span>
+            </div>
+            <div class="btn-row" style="margin-bottom: 4px;">
+              <button id="t5-start-ab" class="btn btn-emerald">▶ Bắt đầu (qua A)</button>
+              <button id="t5-stop-ab" class="btn btn-red">⏹ Dừng (tới B)</button>
+              <button id="t5-reset-ab" class="btn" style="flex: 0 0 auto; min-width: 54px;">↺</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Bước 3 -->
+          <div class="control-group" style="margin-bottom: 0;">
+            <div class="control-label"><span>Bước 3: Báo cáo &amp; Kiểm tra sai số</span></div>
+            <div class="input-row">
+              <div>
+                <label class="small-label" for="t5-in-T">T (s)</label>
+                <input id="t5-in-T" type="number" step="0.01" placeholder="Δt/(N-1)" />
+              </div>
+              <div>
+                <label class="small-label" for="t5-in-v">v (m/s)</label>
+                <input id="t5-in-v" type="number" step="0.01" placeholder="s/t" />
+              </div>
+              <div>
+                <label class="small-label" for="t5-in-L">λ (m)</label>
+                <input id="t5-in-L" type="number" step="0.01" placeholder="v·T" />
+              </div>
+            </div>
+            <button id="t5-check-btn" class="btn btn-primary" style="width: 100%;">📊 Kiểm tra &amp; Tính sai số</button>
+            <div id="t5-feedback" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Phòng Thí Nghiệm Ảo Vật Lí 11 – Bài 8: Mô tả sóng (Bộ sách Kết nối tri thức với cuộc sống)
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // TIỆN ÍCH CHUNG & QUẢN LÍ CANVAS HiDPI / RETINA
+      // =========================================================================
+      let activeTab = 1;
+      let lastFrameTime = performance.now();
+
+      function setupCanvas(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(10, rect.width);
+        const h = Math.max(10, rect.height);
+        const targetW = Math.round(w * dpr);
+        const targetH = Math.round(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2, headLen = 8) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 2) return;
+        const angle = Math.atan2(dy, dx);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawDoubleArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2, headLen = 7) {
+        drawArrow(ctx, x1, y1, x2, y2, color, lineWidth, headLen);
+        drawArrow(ctx, x2, y2, x1, y1, color, lineWidth, headLen);
+      }
+
+      // Chuyển đổi Tab
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.tab);
+          activeTab = id;
+          tabBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.tab) === id));
+          tabPanels.forEach((p) => p.classList.toggle('active', p.id === 'tab-' + id));
+          lastFrameTime = performance.now();
+          renderActiveTab(0);
+        });
+      });
+
+      // =========================================================================
+      // TAB 1: KÊNH TẠO SÓNG MẶT NƯỚC (HĐ 2.1)
+      // =========================================================================
+      const t1 = {
+        canvas: document.getElementById('canvas-t1'),
+        running: true,
+        slow: false,
+        t: 0,
+        f: 1.0,
+        A: 3.0,
+        v: 25,
+        floater: 'foam',
+        xC: 45, // cm
+        showGuide: true,
+        showGrid: true,
+        showAnnot: false,
+        swRunning: false,
+        swTime: 0,
+        oscCount: 0,
+        prevPhaseC: 0
+      };
+
+      function t1UpdateTruth() {
+        const T = 1 / t1.f;
+        const L = t1.v / t1.f;
+        document.getElementById('t1-true-T').textContent = T.toFixed(2) + ' s';
+        document.getElementById('t1-true-L').textContent = L.toFixed(1) + ' cm';
+      }
+
+      function t1UpdateStatus() {
+        const badge = document.getElementById('t1-status-badge');
+        if (!t1.running) {
+          badge.textContent = 'Đã tạm dừng (Ảnh chụp mặt cắt)';
+          badge.style.background = '#FEE2E2';
+          badge.style.color = '#991B1B';
+        } else if (t1.slow) {
+          badge.textContent = 'Đang chạy chậm (0.25x)';
+          badge.style.background = '#FEF3C7';
+          badge.style.color = '#92400E';
+        } else {
+          badge.textContent = 'Đang chạy (1x)';
+          badge.style.background = '#E0F2FE';
+          badge.style.color = '#1B365D';
+        }
+      }
+
+      document.getElementById('t1-play-btn').addEventListener('click', (e) => {
+        t1.running = !t1.running;
+        e.target.textContent = t1.running ? '⏸ Tạm dừng (Chụp ảnh)' : '▶ Tiếp tục chạy';
+        t1UpdateStatus();
+      });
+
+      document.getElementById('t1-slow-btn').addEventListener('click', (e) => {
+        t1.slow = !t1.slow;
+        e.target.classList.toggle('btn-active', t1.slow);
+        t1UpdateStatus();
+      });
+
+      document.getElementById('t1-reset-btn').addEventListener('click', () => {
+        t1.t = 0;
+        t1.swTime = 0;
+        t1.oscCount = 0;
+        t1.swRunning = false;
+        document.getElementById('t1-sw-display').textContent = '00.00 s';
+        document.getElementById('t1-osc-count').textContent = '0';
+      });
+
+      document.getElementById('t1-floater').addEventListener('change', (e) => { t1.floater = e.target.value; });
+      document.getElementById('t1-f').addEventListener('input', (e) => {
+        t1.f = parseFloat(e.target.value);
+        document.getElementById('t1-f-val').textContent = t1.f.toFixed(1) + ' Hz';
+        t1UpdateTruth();
+      });
+      document.getElementById('t1-a').addEventListener('input', (e) => {
+        t1.A = parseFloat(e.target.value);
+        document.getElementById('t1-a-val').textContent = t1.A.toFixed(1) + ' cm';
+      });
+      document.getElementById('t1-v').addEventListener('input', (e) => {
+        t1.v = parseFloat(e.target.value);
+        document.getElementById('t1-v-val').textContent = t1.v.toFixed(0) + ' cm/s';
+        t1UpdateTruth();
+      });
+      document.getElementById('t1-show-guide').addEventListener('change', (e) => { t1.showGuide = e.target.checked; });
+      document.getElementById('t1-show-grid').addEventListener('change', (e) => { t1.showGrid = e.target.checked; });
+      document.getElementById('t1-show-annot').addEventListener('change', (e) => { t1.showAnnot = e.target.checked; });
+
+      document.getElementById('t1-sw-start').addEventListener('click', () => { t1.swRunning = true; });
+      document.getElementById('t1-sw-stop').addEventListener('click', () => { t1.swRunning = false; });
+      document.getElementById('t1-sw-reset').addEventListener('click', () => {
+        t1.swRunning = false;
+        t1.swTime = 0;
+        t1.oscCount = 0;
+        document.getElementById('t1-sw-display').textContent = '00.00 s';
+        document.getElementById('t1-osc-count').textContent = '0';
+      });
+
+      document.getElementById('t1-toggle-truth').addEventListener('click', (e) => {
+        const box = document.getElementById('t1-truth-box');
+        const show = box.style.display === 'none';
+        box.style.display = show ? 'block' : 'none';
+        e.target.textContent = show ? '🙈 Ẩn thông số thực' : '👁 Hiện thông số thực để đối chiếu';
+      });
+
+      function updateAndRenderT1(dt) {
+        const simDt = t1.running ? dt * (t1.slow ? 0.25 : 1) : 0;
+        const lambda = t1.v / t1.f;
+
+        if (simDt > 0) {
+          const prevPhase = 2 * Math.PI * (t1.f * t1.t - t1.xC / lambda);
+          t1.t += simDt;
+          const newPhase = 2 * Math.PI * (t1.f * t1.t - t1.xC / lambda);
+          if (t1.swRunning) {
+            t1.swTime += simDt;
+            const prevCycle = Math.floor(prevPhase / (2 * Math.PI));
+            const newCycle = Math.floor(newPhase / (2 * Math.PI));
+            if (newCycle > prevCycle) {
+              t1.oscCount += (newCycle - prevCycle);
+              document.getElementById('t1-osc-count').textContent = t1.oscCount;
+            }
+            document.getElementById('t1-sw-display').textContent = t1.swTime.toFixed(2).padStart(5, '0') + ' s';
+          }
+        }
+
+        const { ctx, w, h } = setupCanvas(t1.canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Vùng vẽ kênh tạo sóng
+        const tankX = Math.max(92, w * 0.14);
+        const tankW = w - tankX - 24;
+        const tankTop = 44;
+        const tankBottom = h - 48;
+        const waterY = (tankTop + tankBottom) * 0.52;
+        const pxPerCmX = tankW / 100; // 0 -> 100 cm
+        const pxPerCmY = Math.min(18, (tankBottom - tankTop) * 0.082);
+
+        // Nền thành kênh
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(tankX, tankTop, tankW, tankBottom - tankTop);
+
+        // Lưới tọa độ u - x
+        if (t1.showGrid) {
+          ctx.save();
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 1;
+          for (let cm = 0; cm <= 100; cm += 10) {
+            const gx = tankX + cm * pxPerCmX;
+            ctx.beginPath();
+            ctx.moveTo(gx, tankTop);
+            ctx.lineTo(gx, tankBottom);
+            ctx.stroke();
+          }
+          for (let u = -6; u <= 6; u += 2) {
+            const gy = waterY - u * pxPerCmY;
+            if (gy >= tankTop && gy <= tankBottom) {
+              ctx.beginPath();
+              ctx.moveTo(tankX, gy);
+              ctx.lineTo(tankX + tankW, gy);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+        }
+
+        // Đường mực nước yên lặng (VTCB)
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(tankX, waterY);
+        ctx.lineTo(tankX + tankW, waterY);
+        ctx.stroke();
+        ctx.restore();
+
+        // Tính và vẽ khối nước hình sin
+        const uAt = (xCm) => {
+          // Giảm dần nhẹ ở vùng tấm chống phản xạ (x > 88 cm)
+          const damp = xCm > 88 ? Math.max(0, 1 - (xCm - 88) / 12) : 1;
+          return damp * t1.A * Math.sin(2 * Math.PI * (t1.f * t1.t - xCm / lambda));
+        };
+
+        const grad = ctx.createLinearGradient(0, waterY - t1.A * pxPerCmY, 0, tankBottom);
+        grad.addColorStop(0, 'rgba(14, 165, 233, 0.35)');
+        grad.addColorStop(1, 'rgba(27, 54, 93, 0.22)');
+
+        ctx.beginPath();
+        ctx.moveTo(tankX, tankBottom);
+        const steps = 240;
+        for (let i = 0; i <= steps; i++) {
+          const xCm = (i / steps) * 100;
+          const px = tankX + xCm * pxPerCmX;
+          const py = waterY - uAt(xCm) * pxPerCmY;
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(tankX + tankW, tankBottom);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Đường mặt cắt sóng nét đậm
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const xCm = (i / steps) * 100;
+          const px = tankX + xCm * pxPerCmX;
+          const py = waterY - uAt(xCm) * pxPerCmY;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Tấm chống phản xạ ở cuối kênh bên phải
+        const absX1 = tankX + 88 * pxPerCmX;
+        const absX2 = tankX + tankW;
+        ctx.save();
+        ctx.fillStyle = 'rgba(100, 116, 139, 0.35)';
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(absX1, tankBottom);
+        ctx.lineTo(absX2, tankTop + 18);
+        ctx.lineTo(absX2, tankBottom);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Tấm chống phản xạ', absX2 - 4, tankTop + 14);
+        ctx.restore();
+
+        // Khung thành kênh trong suốt
+        ctx.strokeStyle = '#1B365D';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(tankX, tankTop, tankW, tankBottom - tankTop);
+
+        // Thước đo cm dọc thành kênh phía dưới
+        if (t1.showGrid) {
+          ctx.save();
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillRect(tankX, tankBottom + 2, tankW, 24);
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(tankX, tankBottom + 2, tankW, 24);
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          for (let cm = 0; cm <= 100; cm += 5) {
+            const rx = tankX + cm * pxPerCmX;
+            const isMajor = cm % 10 === 0;
+            ctx.beginPath();
+            ctx.moveTo(rx, tankBottom + 2);
+            ctx.lineTo(rx, tankBottom + (isMajor ? 11 : 7));
+            ctx.stroke();
+            if (isMajor) {
+              ctx.fillText(cm + '', rx, tankBottom + 22);
+            }
+          }
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#475569';
+          ctx.fillText('x (cm)', tankX + tankW, tankBottom + 38);
+          ctx.restore();
+        }
+
+        // Cơ cấu Đĩa quay D + Chốt lệch tâm + Vật tạo sóng O (bên trái)
+        const uO = uAt(0);
+        const yO = waterY - uO * pxPerCmY;
+        const diskCx = tankX * 0.44;
+        const diskCy = waterY;
+        const diskR = Math.min(34, tankX * 0.32);
+        const angle = 2 * Math.PI * t1.f * t1.t;
+        const pinR = Math.min(diskR - 6, t1.A * pxPerCmY);
+        const pinX = diskCx + pinR * Math.cos(angle);
+        const pinY = diskCy - pinR * Math.sin(angle);
+
+        ctx.save();
+        // Đĩa quay D
+        ctx.beginPath();
+        ctx.arc(diskCx, diskCy, diskR, 0, Math.PI * 2);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fill();
+        ctx.strokeStyle = '#1B365D';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Tâm đĩa
+        ctx.beginPath();
+        ctx.arc(diskCx, diskCy, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#1B365D';
+        ctx.fill();
+
+        // Chốt lệch tâm
+        ctx.beginPath();
+        ctx.arc(pinX, pinY, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#EF4444';
+        ctx.fill();
+
+        // Thanh truyền động từ chốt sang vật tạo sóng O
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(pinX, pinY);
+        ctx.lineTo(tankX, yO);
+        ctx.stroke();
+
+        // Vật tạo sóng O
+        ctx.fillStyle = '#1B365D';
+        ctx.beginPath();
+        ctx.arc(tankX, yO, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#1B365D';
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Đĩa D', diskCx, diskCy + diskR + 16);
+        ctx.fillText('Nguồn O', tankX, tankTop - 10);
+        ctx.restore();
+
+        // Đường gióng đứng tại C
+        const cx = tankX + t1.xC * pxPerCmX;
+        const cy = waterY - uAt(t1.xC) * pxPerCmY;
+        if (t1.showGuide) {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, tankTop + 6);
+          ctx.lineTo(cx, tankBottom - 6);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Vẽ vật nổi tại C
+        ctx.save();
+        if (t1.floater === 'foam') {
+          ctx.fillStyle = '#F59E0B';
+          ctx.strokeStyle = '#B45309';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(cx - 12, cy - 8, 24, 14, 4);
+          ctx.fill();
+          ctx.stroke();
+        } else if (t1.floater === 'bobber') {
+          // Phao câu cá
+          ctx.strokeStyle = '#1E293B';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 18);
+          ctx.lineTo(cx, cy + 12);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8, Math.PI, 0);
+          ctx.fillStyle = '#EF4444';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8, 0, Math.PI);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#1E293B';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          // Đám bèo tây
+          ctx.fillStyle = '#10B981';
+          ctx.strokeStyle = '#047857';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.ellipse(cx - 8, cy - 2, 9, 5, -0.2, 0, Math.PI * 2);
+          ctx.ellipse(cx + 8, cy - 2, 9, 5, 0.2, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy - 5, 8, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#991B1B';
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('C', cx, cy - 18);
+        ctx.restore();
+
+        // Chú thích trực quan: Biên độ A, Bước sóng λ, Ngọn sóng, Lõm sóng
+        if (t1.showAnnot) {
+          // Tìm 2 ngọn sóng liên tiếp nằm trong [5, 85] cm
+          const kStart = Math.floor(t1.f * t1.t - 0.25);
+          let crest1 = null, crest2 = null, trough1 = null;
+          for (let k = kStart - 5; k <= kStart + 5; k++) {
+            const xc = (t1.f * t1.t - 0.25 - k) * lambda;
+            if (xc >= 6 && xc <= 84) {
+              if (crest1 === null || xc < crest1) {
+                crest2 = crest1;
+                crest1 = xc;
+              } else if (crest2 === null || xc < crest2) {
+                crest2 = xc;
+              }
+            }
+            const xt = (t1.f * t1.t - 0.75 - k) * lambda;
+            if (xt >= 6 && xt <= 84 && trough1 === null) {
+              trough1 = xt;
+            }
+          }
+
+          ctx.save();
+          if (crest1 !== null) {
+            const px1 = tankX + crest1 * pxPerCmX;
+            const pyTop = waterY - t1.A * pxPerCmY;
+            // Mũi tên Biên độ A
+            drawDoubleArrow(ctx, px1, waterY, px1, pyTop, '#10B981', 2.2, 7);
+            ctx.fillStyle = '#047857';
+            ctx.font = '700 12px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('A = ' + t1.A.toFixed(1) + ' cm', px1 + 6, (waterY + pyTop) / 2 + 4);
+
+            // Nhãn Ngọn sóng
+            ctx.fillStyle = '#1B365D';
+            ctx.textAlign = 'center';
+            ctx.fillText('Ngọn sóng', px1, pyTop - 10);
+          }
+
+          if (crest1 !== null && crest2 !== null) {
+            const px1 = tankX + crest1 * pxPerCmX;
+            const px2 = tankX + crest2 * pxPerCmX;
+            const pyBar = Math.max(tankTop + 18, waterY - t1.A * pxPerCmY - 26);
+            drawDoubleArrow(ctx, px1, pyBar, px2, pyBar, '#EF4444', 2.2, 7);
+            ctx.fillStyle = '#DC2626';
+            ctx.font = '700 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Bước sóng λ', (px1 + px2) / 2, pyBar - 6);
+          }
+
+          if (trough1 !== null) {
+            const pxt = tankX + trough1 * pxPerCmX;
+            const pyBot = waterY + t1.A * pxPerCmY;
+            ctx.fillStyle = '#1B365D';
+            ctx.font = '700 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Lõm sóng', pxt, pyBot + 16);
+          }
+          ctx.restore();
+        }
+      }
+
+      t1UpdateTruth();
+
+      // =========================================================================
+      // TAB 2: SỰ TẠO THÀNH SÓNG & LỆCH PHA (HĐ 2.2 – HÌNH 8.3a–d)
+      // =========================================================================
+      const t2 = {
+        canvas: document.getElementById('canvas-t2'),
+        tNorm: 1.0, // tính theo chu kì T (0 -> 2.0)
+        running: false,
+        phaseMode: 'none' // 'none' | 'quad' | 'opp' | 'same'
+      };
+
+      const t2Slider = document.getElementById('t2-t-slider');
+      const t2Val = document.getElementById('t2-t-val');
+      const t2Badge = document.getElementById('t2-time-badge');
+      const t2Explain = document.getElementById('t2-explain');
+
+      function t2SyncUI() {
+        t2Slider.value = t2.tNorm.toFixed(2);
+        t2Val.textContent = t2.tNorm.toFixed(2) + ' T';
+
+        const eps = 0.025;
+        let label = 't = ' + t2.tNorm.toFixed(2) + ' T';
+        let msg = '';
+        if (Math.abs(t2.tNorm - 0) < eps) {
+          label = 't = 0 (Trạng thái ban đầu)';
+          msg = '<strong>Tại t = 0:</strong> Mọi phần tử môi trường đang đứng yên tại VTCB. Nguồn O bắt đầu nhận kích thích đi lên.';
+        } else if (Math.abs(t2.tNorm - 0.25) < eps) {
+          label = 't = T/4 (Hình 8.3a)';
+          msg = '<strong>Tại t = T/4 (Hình 8.3a):</strong> Nguồn O lên tới biên dương; sóng truyền vừa tới điểm <strong>M</strong> (cách O đoạn λ/4). M bắt đầu đi lên, trễ pha hơn O góc π/2.';
+        } else if (Math.abs(t2.tNorm - 0.5) < eps) {
+          label = 't = T/2 (Hình 8.3b)';
+          msg = '<strong>Tại t = T/2 (Hình 8.3b):</strong> Nguồn O về VTCB (đang đi xuống), M lên tới biên dương, sóng truyền tới <strong>N</strong> (cách O đoạn λ/2). N ngược pha với O.';
+        } else if (Math.abs(t2.tNorm - 0.75) < eps) {
+          label = 't = 3T/4 (Hình 8.3c)';
+          msg = '<strong>Tại t = 3T/4 (Hình 8.3c):</strong> Nguồn O xuống biên âm, M về VTCB (đi xuống), N lên biên dương, sóng truyền tới <strong>P</strong> (cách O đoạn 3λ/4).';
+        } else if (Math.abs(t2.tNorm - 1.0) < eps) {
+          label = 't = T (Hình 8.3d)';
+          msg = '<strong>Tại t = T (Hình 8.3d):</strong> Sóng truyền tới <strong>Q</strong> (cách O đúng λ, đồng pha với O). Xét M, N, P: <strong>M–N</strong> và <strong>N–P</strong> vuông pha (π/2); <strong>M–P</strong> ngược pha (π); trong M, N, P không có cặp đồng pha.';
+        } else {
+          msg = '<strong>Tại t = ' + t2.tNorm.toFixed(2) + ' T:</strong> Các phần tử trên phương truyền sóng dao động lệch pha nhau theo khoảng cách (Δφ = 2π·d/λ), tạo nên hình ảnh sóng hình sin lan truyền sang phải.';
+        }
+        t2Badge.textContent = label;
+        t2Explain.innerHTML = msg;
+
+        document.querySelectorAll('#t2-preset-btns .pill-btn').forEach((b) => {
+          b.classList.toggle('active', Math.abs(parseFloat(b.dataset.t) - t2.tNorm) < 0.02);
+        });
+      }
+
+      document.querySelectorAll('#t2-preset-btns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.running = false;
+          document.getElementById('t2-play-btn').textContent = '▶ Chạy chậm liên tục';
+          t2.tNorm = parseFloat(btn.dataset.t);
+          t2SyncUI();
+        });
+      });
+
+      document.getElementById('t2-play-btn').addEventListener('click', (e) => {
+        t2.running = !t2.running;
+        e.target.textContent = t2.running ? '⏸ Tạm dừng' : '▶ Chạy chậm liên tục';
+      });
+
+      document.getElementById('t2-reset-btn').addEventListener('click', () => {
+        t2.running = false;
+        document.getElementById('t2-play-btn').textContent = '▶ Chạy chậm liên tục';
+        t2.tNorm = 0;
+        t2SyncUI();
+      });
+
+      t2Slider.addEventListener('input', (e) => {
+        t2.running = false;
+        document.getElementById('t2-play-btn').textContent = '▶ Chạy chậm liên tục';
+        t2.tNorm = parseFloat(e.target.value);
+        t2SyncUI();
+      });
+
+      document.querySelectorAll('#t2-phase-btns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t2.phaseMode = btn.dataset.phase;
+          document.querySelectorAll('#t2-phase-btns .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      function updateAndRenderT2(dt) {
+        if (t2.running && dt > 0) {
+          t2.tNorm += dt * 0.28; // chậm dễ quan sát
+          if (t2.tNorm > 2.0) t2.tNorm = 0;
+          t2SyncUI();
+        }
+
+        const { ctx, w, h } = setupCanvas(t2.canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const padL = 56;
+        const padR = 36;
+        const midY = h * 0.52;
+        const ampPx = Math.min(95, h * 0.28);
+        const maxXNorm = 1.25; // hiển thị từ 0 đến 1.25 λ
+        const pxPerLambda = (w - padL - padR) / maxXNorm;
+
+        // Trục tọa độ u - x
+        drawArrow(ctx, padL, midY, w - 16, midY, '#64748B', 1.6, 8);
+        drawArrow(ctx, padL, h - 36, padL, 26, '#64748B', 1.6, 8);
+        ctx.fillStyle = '#1B365D';
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.fillText('u', padL - 16, 34);
+        ctx.fillText('x', w - 20, midY - 8);
+
+        // Đường biên +A, -A
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.beginPath();
+        ctx.moveTo(padL, midY - ampPx);
+        ctx.lineTo(w - padR, midY - ampPx);
+        ctx.moveTo(padL, midY + ampPx);
+        ctx.lineTo(w - padR, midY + ampPx);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#64748B';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('+A', padL - 8, midY - ampPx + 4);
+        ctx.fillText('−A', padL - 8, midY + ampPx + 4);
+
+        const uNorm = (xN) => (t2.tNorm >= xN ? Math.sin(2 * Math.PI * (t2.tNorm - xN)) : 0);
+        const vNorm = (xN) => (t2.tNorm >= xN ? Math.cos(2 * Math.PI * (t2.tNorm - xN)) : 0);
+
+        // Vẽ dây đàn hồi nối các hạt
+        ctx.beginPath();
+        const segs = 160;
+        for (let i = 0; i <= segs; i++) {
+          const xN = (i / segs) * maxXNorm;
+          const px = padL + xN * pxPerLambda;
+          const py = midY - uNorm(xN) * ampPx;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#0EA5E9';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Vẽ chuỗi hạt phần tử môi trường
+        const numParticles = 40;
+        for (let i = 0; i <= numParticles; i++) {
+          const xN = (i / numParticles) * maxXNorm;
+          const px = padL + xN * pxPerLambda;
+          const py = midY - uNorm(xN) * ampPx;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = t2.tNorm >= xN ? '#2C5282' : '#94A3B8';
+          ctx.fill();
+        }
+
+        // 5 điểm mốc O, M, N, P, Q
+        const milestones = [
+          { name: 'O', xN: 0.0, sub: '0' },
+          { name: 'M', xN: 0.25, sub: 'λ/4' },
+          { name: 'N', xN: 0.5, sub: 'λ/2' },
+          { name: 'P', xN: 0.75, sub: '3λ/4' },
+          { name: 'Q', xN: 1.0, sub: 'λ' }
+        ];
+
+        // Nhấn mạnh cặp điểm theo độ lệch pha
+        const pairsMap = {
+          quad: [{ a: 1, b: 2, label: 'λ/4 (vuông pha π/2)', color: '#0EA5E9' }, { a: 2, b: 3, label: 'λ/4 (vuông pha π/2)', color: '#0EA5E9' }],
+          opp: [{ a: 1, b: 3, label: 'λ/2 (ngược pha π)', color: '#EF4444' }, { a: 0, b: 2, label: 'λ/2 (ngược pha π)', color: '#F59E0B' }],
+          same: [{ a: 0, b: 4, label: 'λ (đồng pha 2π)', color: '#10B981' }]
+        };
+
+        const activePairs = pairsMap[t2.phaseMode] || [];
+        activePairs.forEach((pair, idx) => {
+          const m1 = milestones[pair.a];
+          const m2 = milestones[pair.b];
+          const x1 = padL + m1.xN * pxPerLambda;
+          const x2 = padL + m2.xN * pxPerLambda;
+          const barY = h - 28 - idx * 24;
+          drawDoubleArrow(ctx, x1, barY, x2, barY, pair.color, 2.2, 7);
+          ctx.fillStyle = pair.color;
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(pair.label, (x1 + x2) / 2, barY - 5);
+        });
+
+        milestones.forEach((m, idx) => {
+          const px = padL + m.xN * pxPerLambda;
+          const u = uNorm(m.xN);
+          const v = vNorm(m.xN);
+          const py = midY - u * ampPx;
+
+          // Đường gióng mờ xuống trục x
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.beginPath();
+          ctx.moveTo(px, midY);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+          ctx.restore();
+
+          // Nhãn tọa độ trên trục x
+          ctx.fillStyle = '#64748B';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(m.sub, px, midY + 16);
+
+          // Vòng sáng nếu thuộc cặp đang chọn
+          const isHighlighted = activePairs.some((p) => p.a === idx || p.b === idx);
+          if (isHighlighted) {
+            ctx.beginPath();
+            ctx.arc(px, py, 13, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+            ctx.fill();
+            ctx.strokeStyle = '#EF4444';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Điểm mốc
+          ctx.beginPath();
+          ctx.arc(px, py, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#1B365D';
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Mũi tên vận tốc màu đỏ
+          if (t2.tNorm >= m.xN && Math.abs(v) > 0.12) {
+            const vLen = v * 36; // >0 đi lên (y giảm)
+            drawArrow(ctx, px, py, px, py - vLen, '#EF4444', 2.8, 8);
+          }
+
+          // Tên điểm O, M, N, P, Q
+          ctx.fillStyle = '#1B365D';
+          ctx.font = '800 13px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          const labelOffset = u >= 0 ? -16 : 22;
+          ctx.fillText(m.name, px + 14, py + labelOffset * 0.4);
+        });
+      }
+
+      t2SyncUI();
+
+      // =========================================================================
+      // TAB 3: TẦN SỐ NGUỒN & ĐỒ THỊ (u–x) VS (u–t) (HĐ 2.3)
+      // =========================================================================
+      const t3 = {
+        canvasUX: document.getElementById('canvas-t3-ux'),
+        canvasUT: document.getElementById('canvas-t3-ut'),
+        running: true,
+        t: 0,
+        v: 20,
+        f: 1.0,
+        A: 3.0,
+        xM: 25,
+        history: [] // { t, u }
+      };
+
+      function t3SyncMetrics() {
+        const T = 1 / t3.f;
+        const L = t3.v / t3.f;
+        document.getElementById('t3-f-val').textContent = t3.f.toFixed(1) + ' Hz';
+        document.getElementById('t3-a-val').textContent = t3.A.toFixed(1) + ' cm';
+        document.getElementById('t3-xm-val').textContent = t3.xM + ' cm';
+        document.getElementById('t3-m-v').textContent = t3.v + ' cm/s';
+        document.getElementById('t3-m-f').textContent = t3.f.toFixed(1) + ' Hz';
+        document.getElementById('t3-m-T').textContent = T.toFixed(2) + ' s';
+        document.getElementById('t3-m-L').textContent = L.toFixed(1) + ' cm';
+        document.getElementById('t3-formula-banner').innerHTML =
+          `λ = v · T = v / f &nbsp;⇒&nbsp; λ = ${t3.v} / ${t3.f.toFixed(1)} = <span style="color:#EF4444">${L.toFixed(1)} cm</span>`;
+      }
+
+      document.getElementById('t3-play-btn').addEventListener('click', (e) => {
+        t3.running = !t3.running;
+        e.target.textContent = t3.running ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+        document.getElementById('t3-status-badge').textContent = t3.running ? 'Đang chạy' : 'Đã tạm dừng';
+      });
+
+      document.getElementById('t3-reset-btn').addEventListener('click', () => {
+        t3.t = 0;
+        t3.history = [];
+      });
+
+      document.getElementById('t3-medium').addEventListener('change', (e) => {
+        t3.v = parseFloat(e.target.value);
+        t3SyncMetrics();
+      });
+
+      document.getElementById('t3-f').addEventListener('input', (e) => {
+        t3.f = parseFloat(e.target.value);
+        t3SyncMetrics();
+      });
+
+      document.getElementById('t3-f-up').addEventListener('click', () => {
+        t3.f = Math.min(4.0, Math.round(t3.f * 2 * 10) / 10);
+        document.getElementById('t3-f').value = t3.f;
+        t3SyncMetrics();
+      });
+
+      document.getElementById('t3-f-down').addEventListener('click', () => {
+        t3.f = Math.max(0.5, Math.round((t3.f / 2) * 10) / 10);
+        document.getElementById('t3-f').value = t3.f;
+        t3SyncMetrics();
+      });
+
+      document.getElementById('t3-a').addEventListener('input', (e) => {
+        t3.A = parseFloat(e.target.value);
+        t3SyncMetrics();
+      });
+
+      document.getElementById('t3-xm').addEventListener('input', (e) => {
+        t3.xM = parseFloat(e.target.value);
+        t3.history = [];
+        t3SyncMetrics();
+      });
+
+      function updateAndRenderT3(dt) {
+        const lambda = t3.v / t3.f;
+        const T = 1 / t3.f;
+        if (t3.running && dt > 0) {
+          t3.t += dt;
+          const uM = t3.A * Math.sin(2 * Math.PI * (t3.f * t3.t - t3.xM / lambda));
+          t3.history.push({ t: t3.t, u: uM });
+          const windowSec = 4.5;
+          while (t3.history.length > 0 && t3.t - t3.history[0].t > windowSec) {
+            t3.history.shift();
+          }
+        }
+
+        // ---- Đồ thị 1: u(x) ----
+        {
+          const { ctx, w, h } = setupCanvas(t3.canvasUX);
+          ctx.clearRect(0, 0, w, h);
+          const padL = 46, padR = 24, padT = 28, padB = 28;
+          const midY = (padT + h - padB) / 2;
+          const plotW = w - padL - padR;
+          const pxPerCmX = plotW / 80; // 0..80 cm
+          const pxPerCmY = (h - padT - padB) / 12; // -6..+6 cm
+
+          // Lưới
+          ctx.strokeStyle = '#F1F5F9';
+          ctx.lineWidth = 1;
+          for (let x = 0; x <= 80; x += 10) {
+            const gx = padL + x * pxPerCmX;
+            ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+          }
+          // Trục
+          drawArrow(ctx, padL, midY, w - 10, midY, '#64748B', 1.5, 7);
+          drawArrow(ctx, padL, h - padB, padL, padT - 10, '#64748B', 1.5, 7);
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          for (let x = 0; x <= 80; x += 20) {
+            ctx.fillText(x + '', padL + x * pxPerCmX, h - 10);
+          }
+          ctx.fillText('x (cm)', w - 26, midY + 14);
+          ctx.fillText('u (cm)', padL + 16, padT - 10);
+
+          // Đường sóng u(x)
+          ctx.beginPath();
+          for (let i = 0; i <= 200; i++) {
+            const x = (i / 200) * 80;
+            const u = t3.A * Math.sin(2 * Math.PI * (t3.f * t3.t - x / lambda));
+            const px = padL + x * pxPerCmX;
+            const py = midY - u * pxPerCmY;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.strokeStyle = '#0EA5E9';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+
+          // Điểm M
+          const uM = t3.A * Math.sin(2 * Math.PI * (t3.f * t3.t - t3.xM / lambda));
+          const mx = padL + t3.xM * pxPerCmX;
+          const my = midY - uM * pxPerCmY;
+          ctx.beginPath();
+          ctx.arc(mx, my, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#10B981';
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#047857';
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.fillText('M', mx + 12, my - 8);
+
+          // Mũi tên Bước sóng λ giữa 2 đỉnh sóng liên tiếp
+          const k0 = Math.floor(t3.f * t3.t - 0.25);
+          let c1 = null, c2 = null;
+          for (let k = k0 - 6; k <= k0 + 6; k++) {
+            const xc = (t3.f * t3.t - 0.25 - k) * lambda;
+            if (xc >= 4 && xc <= 76) {
+              if (c1 === null || xc < c1) { c2 = c1; c1 = xc; }
+              else if (c2 === null || xc < c2) { c2 = xc; }
+            }
+          }
+          if (c1 !== null && c2 !== null) {
+            const x1 = padL + c1 * pxPerCmX;
+            const x2 = padL + c2 * pxPerCmX;
+            const yBar = Math.max(padT + 4, midY - t3.A * pxPerCmY - 14);
+            drawDoubleArrow(ctx, x1, yBar, x2, yBar, '#EF4444', 2, 6);
+            ctx.fillStyle = '#DC2626';
+            ctx.font = '700 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('λ = ' + lambda.toFixed(1) + ' cm', (x1 + x2) / 2, yBar - 5);
+          }
+        }
+
+        // ---- Đồ thị 2: u(t) của M ----
+        {
+          const { ctx, w, h } = setupCanvas(t3.canvasUT);
+          ctx.clearRect(0, 0, w, h);
+          const padL = 46, padR = 24, padT = 28, padB = 28;
+          const midY = (padT + h - padB) / 2;
+          const plotW = w - padL - padR;
+          const windowSec = 4.0;
+          const pxPerSec = plotW / windowSec;
+          const pxPerCmY = (h - padT - padB) / 12;
+          const tEnd = Math.max(windowSec, t3.t);
+          const tStart = tEnd - windowSec;
+
+          // Lưới
+          ctx.strokeStyle = '#F1F5F9';
+          ctx.lineWidth = 1;
+          for (let s = Math.ceil(tStart); s <= Math.floor(tEnd); s++) {
+            const gx = padL + (s - tStart) * pxPerSec;
+            ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, h - padB); ctx.stroke();
+          }
+
+          drawArrow(ctx, padL, midY, w - 10, midY, '#64748B', 1.5, 7);
+          drawArrow(ctx, padL, h - padB, padL, padT - 10, '#64748B', 1.5, 7);
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          for (let s = Math.ceil(tStart); s <= Math.floor(tEnd); s++) {
+            ctx.fillText(s + 's', padL + (s - tStart) * pxPerSec, h - 10);
+          }
+          ctx.fillText('t (s)', w - 22, midY + 14);
+          ctx.fillText('u_M (cm)', padL + 22, padT - 10);
+
+          // Đường đồ thị u(t)
+          if (t3.history.length > 1) {
+            ctx.beginPath();
+            let started = false;
+            for (const pt of t3.history) {
+              if (pt.t < tStart) continue;
+              const px = padL + (pt.t - tStart) * pxPerSec;
+              const py = midY - pt.u * pxPerCmY;
+              if (!started) { ctx.moveTo(px, py); started = true; }
+              else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+
+            // Điểm hiện tại
+            const last = t3.history[t3.history.length - 1];
+            const lx = padL + (last.t - tStart) * pxPerSec;
+            const ly = midY - last.u * pxPerCmY;
+            ctx.beginPath();
+            ctx.arc(lx, ly, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#10B981';
+            ctx.fill();
+          }
+
+          // Mũi tên Chu kì T giữa 2 đỉnh sóng liên tiếp
+          const kEnd = Math.floor(t3.f * t3.t - t3.xM / lambda - 0.25);
+          const tPeak2 = (kEnd + 0.25 + t3.xM / lambda) / t3.f;
+          const tPeak1 = tPeak2 - T;
+          if (tPeak1 >= tStart + 0.1 && tPeak2 <= t3.t) {
+            const x1 = padL + (tPeak1 - tStart) * pxPerSec;
+            const x2 = padL + (tPeak2 - tStart) * pxPerSec;
+            const yBar = Math.max(padT + 4, midY - t3.A * pxPerCmY - 14);
+            drawDoubleArrow(ctx, x1, yBar, x2, yBar, '#10B981', 2, 6);
+            ctx.fillStyle = '#047857';
+            ctx.font = '700 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('T = ' + T.toFixed(2) + ' s', (x1 + x2) / 2, yBar - 5);
+          }
+        }
+      }
+
+      t3SyncMetrics();
+
+      // =========================================================================
+      // TAB 4: DAO ĐỘNG KÍ ĐO TẦN SỐ SÓNG ÂM (HĐ 3 – BÀI 2 SGK)
+      // =========================================================================
+      const t4 = {
+        canvas: document.getElementById('canvas-t4'),
+        mode: 'sgk', // 'sgk' | 'free' | 'quiz'
+        timebase: 1.0, // ms/div
+        f: 1000 / 3, // 333.33 Hz => 3 ô
+        A: 1.8, // ô
+        phaseDeg: 35,
+        c1: 1.5, // vị trí con trỏ 1 (0..10 ô)
+        c2: 4.5, // vị trí con trỏ 2 (0..10 ô)
+        dragging: null,
+        quizDivs: 3,
+        quizTb: 1.0
+      };
+
+      function t4UpdateCursorReadout() {
+        const dx = Math.abs(t4.c2 - t4.c1);
+        const dtMs = dx * t4.timebase;
+        document.getElementById('t4-dx-val').textContent = dx.toFixed(2) + ' ô';
+        document.getElementById('t4-dt-val').textContent = dtMs.toFixed(2) + ' ms';
+        document.getElementById('t4-scale-badge').textContent = `Thang thời gian: ${t4.timebase} ms/ô`;
+      }
+
+      function t4UpdateFreeMetrics() {
+        const Tms = 1000 / t4.f;
+        const divs = Tms / t4.timebase;
+        document.getElementById('t4-f-val').textContent = Math.round(t4.f) + ' Hz';
+        document.getElementById('t4-a-val').textContent = t4.A.toFixed(1) + ' ô';
+        document.getElementById('t4-ph-val').textContent = t4.phaseDeg + '°';
+        document.getElementById('t4-free-T').textContent = Tms.toFixed(2) + ' ms';
+        document.getElementById('t4-free-div').textContent = divs.toFixed(2) + ' ô';
+      }
+
+      function t4GenerateQuiz() {
+        const possibleDivs = [2, 2.5, 3, 4, 5];
+        const possibleTb = [0.5, 1, 2, 5];
+        t4.quizDivs = possibleDivs[Math.floor(Math.random() * possibleDivs.length)];
+        t4.quizTb = possibleTb[Math.floor(Math.random() * possibleTb.length)];
+        t4.timebase = t4.quizTb;
+        const Tms = t4.quizDivs * t4.quizTb;
+        t4.f = 1000 / Tms;
+        t4.A = 1.7;
+        t4.phaseDeg = Math.floor(Math.random() * 12) * 30;
+        t4.c1 = 2.0;
+        t4.c2 = 5.0;
+        document.getElementById('t4-in-T').value = '';
+        document.getElementById('t4-in-f').value = '';
+        document.getElementById('t4-quiz-feedback').innerHTML = '';
+        t4UpdateCursorReadout();
+      }
+
+      document.querySelectorAll('#t4-mode-btns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          t4.mode = btn.dataset.mode;
+          document.querySelectorAll('#t4-mode-btns .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('t4-sgk-panel').style.display = t4.mode === 'sgk' ? 'block' : 'none';
+          document.getElementById('t4-free-panel').style.display = t4.mode === 'free' ? 'block' : 'none';
+          document.getElementById('t4-quiz-panel').style.display = t4.mode === 'quiz' ? 'block' : 'none';
+
+          if (t4.mode === 'sgk') {
+            t4.timebase = 1.0;
+            t4.f = 1000 / 3;
+            t4.A = 1.8;
+            t4.phaseDeg = 35;
+            t4.c1 = 1.5;
+            t4.c2 = 4.5;
+            t4UpdateCursorReadout();
+          } else if (t4.mode === 'free') {
+            t4.timebase = parseFloat(document.getElementById('t4-timebase').value);
+            t4.f = parseFloat(document.getElementById('t4-f').value);
+            t4.A = parseFloat(document.getElementById('t4-a').value);
+            t4.phaseDeg = parseFloat(document.getElementById('t4-ph').value);
+            t4UpdateFreeMetrics();
+            t4UpdateCursorReadout();
+          } else {
+            t4GenerateQuiz();
+          }
+        });
+      });
+
+      document.getElementById('t4-snap-sgk').addEventListener('click', () => {
+        // Căn chính xác 2 đỉnh sóng liên tiếp của chế độ SGK
+        const divsPerPeriod = (1000 / t4.f) / t4.timebase; // 3.0
+        // Đỉnh sóng: 2π * (x / divsPerPeriod) + phase = π/2 => x = (0.25 - phase/360) * divsPerPeriod
+        let xPeak1 = (0.25 - t4.phaseDeg / 360) * divsPerPeriod;
+        while (xPeak1 < 0.5) xPeak1 += divsPerPeriod;
+        t4.c1 = xPeak1;
+        t4.c2 = xPeak1 + divsPerPeriod;
+        t4UpdateCursorReadout();
+      });
+
+      document.getElementById('t4-timebase').addEventListener('change', (e) => {
+        t4.timebase = parseFloat(e.target.value);
+        t4UpdateFreeMetrics();
+        t4UpdateCursorReadout();
+      });
+      document.getElementById('t4-f').addEventListener('input', (e) => {
+        t4.f = parseFloat(e.target.value);
+        t4UpdateFreeMetrics();
+      });
+      document.getElementById('t4-a').addEventListener('input', (e) => {
+        t4.A = parseFloat(e.target.value);
+        t4UpdateFreeMetrics();
+      });
+      document.getElementById('t4-ph').addEventListener('input', (e) => {
+        t4.phaseDeg = parseFloat(e.target.value);
+        t4UpdateFreeMetrics();
+      });
+
+      document.getElementById('t4-new-quiz').addEventListener('click', t4GenerateQuiz);
+      document.getElementById('t4-check-quiz').addEventListener('click', () => {
+        const inT = parseFloat(document.getElementById('t4-in-T').value);
+        const inF = parseFloat(document.getElementById('t4-in-f').value);
+        const fb = document.getElementById('t4-quiz-feedback');
+        if (isNaN(inT) || isNaN(inF)) {
+          fb.innerHTML = '<div class="info-box warning">Vui lòng nhập đầy đủ cả T (ms) và f (Hz) trước khi kiểm tra.</div>';
+          return;
+        }
+        const trueT = t4.quizDivs * t4.quizTb;
+        const trueF = 1000 / trueT;
+        const okT = Math.abs(inT - trueT) / trueT <= 0.03;
+        const okF = Math.abs(inF - trueF) / trueF <= 0.03;
+        if (okT && okF) {
+          fb.innerHTML = `<div class="info-box success"><strong>Chính xác!</strong> 1 chu kì chiếm <strong>${t4.quizDivs} ô</strong> × ${t4.quizTb} ms/ô = <strong>${trueT.toFixed(2)} ms</strong> ⇒ f = 1/T = <strong>${trueF.toFixed(1)} Hz</strong>.</div>`;
+        } else {
+          fb.innerHTML = `<div class="info-box danger"><strong>Chưa chính xác.</strong><br/>• 1 chu kì chiếm đúng <strong>${t4.quizDivs} ô</strong>.<br/>• T = ${t4.quizDivs} × ${t4.quizTb} = <strong>${trueT.toFixed(2)} ms</strong> = ${(trueT / 1000).toFixed(4)} s.<br/>• f = 1/T = <strong>${trueF.toFixed(1)} Hz</strong>.</div>`;
+        }
+      });
+
+      // Kéo con trỏ đo trên màn hình dao động kí (chuột & cảm ứng)
+      function t4PointerPos(e) {
+        const rect = t4.canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        return ((clientX - rect.left) / rect.width) * 10;
+      }
+
+      function t4PointerDown(e) {
+        const xDiv = t4PointerPos(e);
+        const d1 = Math.abs(xDiv - t4.c1);
+        const d2 = Math.abs(xDiv - t4.c2);
+        if (d1 < 0.6 && d1 <= d2) t4.dragging = 'c1';
+        else if (d2 < 0.6) t4.dragging = 'c2';
+      }
+
+      function t4PointerMove(e) {
+        if (!t4.dragging) return;
+        e.preventDefault();
+        const xDiv = Math.max(0, Math.min(10, t4PointerPos(e)));
+        if (t4.dragging === 'c1') t4.c1 = xDiv;
+        else t4.c2 = xDiv;
+        t4UpdateCursorReadout();
+      }
+
+      function t4PointerUp() { t4.dragging = null; }
+
+      t4.canvas.addEventListener('mousedown', t4PointerDown);
+      window.addEventListener('mousemove', t4PointerMove);
+      window.addEventListener('mouseup', t4PointerUp);
+      t4.canvas.addEventListener('touchstart', t4PointerDown, { passive: false });
+      t4.canvas.addEventListener('touchmove', t4PointerMove, { passive: false });
+      window.addEventListener('touchend', t4PointerUp);
+
+      function renderT4() {
+        const { ctx, w, h } = setupCanvas(t4.canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Nền màn hình dao động kí xanh lam sáng (Hình 8.4)
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#7CC4FA');
+        bgGrad.addColorStop(1, '#5DA8E6');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cols = 10;
+        const rows = 6;
+        const cellW = w / cols;
+        const cellH = h / rows;
+
+        // Lưới ô vuông chuẩn 10 x 6
+        ctx.strokeStyle = 'rgba(27, 54, 93, 0.32)';
+        ctx.lineWidth = 1.2;
+        for (let c = 1; c < cols; c++) {
+          ctx.beginPath();
+          ctx.moveTo(c * cellW, 0);
+          ctx.lineTo(c * cellW, h);
+          ctx.stroke();
+        }
+        for (let r = 1; r < rows; r++) {
+          ctx.beginPath();
+          ctx.moveTo(0, r * cellH);
+          ctx.lineTo(w, r * cellH);
+          ctx.stroke();
+        }
+
+        // Trục giữa đậm hơn nhẹ
+        ctx.strokeStyle = 'rgba(27, 54, 93, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        // Đường sóng hình sin màu trắng nét dày mượt
+        const Tms = 1000 / t4.f;
+        const divsPerPeriod = Tms / t4.timebase;
+        const phaseRad = (t4.phaseDeg * Math.PI) / 180;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.65)';
+        ctx.shadowBlur = 6;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 4;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        const pts = 320;
+        for (let i = 0; i <= pts; i++) {
+          const xDiv = (i / pts) * cols;
+          const yDiv = t4.A * Math.sin((2 * Math.PI * xDiv) / divsPerPeriod + phaseRad);
+          const px = xDiv * cellW;
+          const py = h / 2 - yDiv * cellH;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Vẽ 2 con trỏ đo dọc
+        const drawCursor = (xDiv, color, label) => {
+          const px = xDiv * cellW;
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(px, 0);
+          ctx.lineTo(px, h);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Tay cầm kéo phía trên
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(px - 18, 6, 36, 22, 6);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, px, 21);
+          ctx.restore();
+        };
+
+        drawCursor(t4.c1, '#EF4444', 'C1');
+        drawCursor(t4.c2, '#F59E0B', 'C2');
+
+        // Mũi tên khoảng cách giữa 2 con trỏ
+        const x1 = t4.c1 * cellW;
+        const x2 = t4.c2 * cellW;
+        if (Math.abs(x2 - x1) > 20) {
+          drawDoubleArrow(ctx, x1, h - 22, x2, h - 22, '#1B365D', 2.2, 7);
+          ctx.fillStyle = '#1B365D';
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${Math.abs(t4.c2 - t4.c1).toFixed(2)} ô`, (x1 + x2) / 2, h - 28);
+        }
+      }
+
+      t4UpdateCursorReadout();
+
+      // =========================================================================
+      // TAB 5: ƯỚC LƯỢNG SÓNG NƯỚC GẦN BỜ (HĐ 4 – VẬN DỤNG)
+      // =========================================================================
+      const t5Presets = {
+        calm:   { name: 'Biển êm', T: 3.2, v: 2.5, A: 0.45 },
+        medium: { name: 'Sóng vừa', T: 2.4, v: 3.5, A: 0.75 },
+        lake:   { name: 'Hồ lớn có gió', T: 1.6, v: 2.2, A: 0.4 }
+      };
+
+      const t5 = {
+        canvas: document.getElementById('canvas-t5'),
+        t: 0,
+        T: 2.4,
+        v: 3.5,
+        A: 0.75,
+        s: 12, // khoảng cách A -> B (m)
+        markCrest: true,
+        // Bước 1: đo T tại cọc A
+        nCrests: 0,
+        tStartA: null,
+        tLastA: null,
+        // Bước 2: đo v từ A -> B
+        abRunning: false,
+        abTime: 0,
+        // Hiệu ứng tia nước tại cọc A, B
+        splashA: 0,
+        splashB: 0,
+        prevPhaseA: 0,
+        prevPhaseB: 0
+      };
+
+      function t5ResetMeasurements() {
+        t5.nCrests = 0;
+        t5.tStartA = null;
+        t5.tLastA = null;
+        t5.abRunning = false;
+        t5.abTime = 0;
+        document.getElementById('t5-n-crests').textContent = '0';
+        document.getElementById('t5-n-periods').textContent = '0';
+        document.getElementById('t5-step1-time').textContent = '0.00 s';
+        document.getElementById('t5-step2-time').textContent = '0.00 s';
+        document.getElementById('t5-feedback').innerHTML = '';
+      }
+
+      document.getElementById('t5-preset').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val === 'random') {
+          t5.T = Math.round((1.5 + Math.random() * 2.0) * 10) / 10;
+          t5.v = Math.round((2.0 + Math.random() * 2.5) * 10) / 10;
+          t5.A = 0.55 + Math.random() * 0.3;
+          document.getElementById('t5-scene-badge').textContent = 'Bối cảnh: Ngẫu nhiên';
+        } else {
+          const p = t5Presets[val];
+          t5.T = p.T; t5.v = p.v; t5.A = p.A;
+          document.getElementById('t5-scene-badge').textContent = 'Bối cảnh: ' + p.name;
+        }
+        t5ResetMeasurements();
+      });
+
+      document.getElementById('t5-s').addEventListener('input', (e) => {
+        t5.s = parseFloat(e.target.value);
+        document.getElementById('t5-s-val').textContent = t5.s + ' m';
+      });
+
+      document.getElementById('t5-mark-crest').addEventListener('change', (e) => {
+        t5.markCrest = e.target.checked;
+      });
+
+      // Bước 1: Bấm khi ngọn sóng chạm Cọc A
+      document.getElementById('t5-hit-a').addEventListener('click', () => {
+        if (t5.nCrests === 0) {
+          t5.nCrests = 1;
+          t5.tStartA = t5.t;
+          t5.tLastA = t5.t;
+        } else {
+          t5.nCrests += 1;
+          t5.tLastA = t5.t;
+        }
+        const elapsed = t5.tLastA - t5.tStartA;
+        document.getElementById('t5-n-crests').textContent = t5.nCrests;
+        document.getElementById('t5-n-periods').textContent = Math.max(0, t5.nCrests - 1);
+        document.getElementById('t5-step1-time').textContent = elapsed.toFixed(2) + ' s';
+      });
+
+      document.getElementById('t5-reset-a').addEventListener('click', () => {
+        t5.nCrests = 0;
+        t5.tStartA = null;
+        t5.tLastA = null;
+        document.getElementById('t5-n-crests').textContent = '0';
+        document.getElementById('t5-n-periods').textContent = '0';
+        document.getElementById('t5-step1-time').textContent = '0.00 s';
+      });
+
+      // Bước 2: Đo v từ A -> B
+      document.getElementById('t5-start-ab').addEventListener('click', () => {
+        t5.abTime = 0;
+        t5.abRunning = true;
+      });
+      document.getElementById('t5-stop-ab').addEventListener('click', () => {
+        t5.abRunning = false;
+      });
+      document.getElementById('t5-reset-ab').addEventListener('click', () => {
+        t5.abRunning = false;
+        t5.abTime = 0;
+        document.getElementById('t5-step2-time').textContent = '0.00 s';
+      });
+
+      // Bước 3: Kiểm tra & Tính sai số
+      document.getElementById('t5-check-btn').addEventListener('click', () => {
+        const inT = parseFloat(document.getElementById('t5-in-T').value);
+        const inV = parseFloat(document.getElementById('t5-in-v').value);
+        const inL = parseFloat(document.getElementById('t5-in-L').value);
+        const fb = document.getElementById('t5-feedback');
+
+        if (isNaN(inT) || isNaN(inV) || isNaN(inL)) {
+          fb.innerHTML = '<div class="info-box warning">Vui lòng nhập đầy đủ cả 3 giá trị T, v, λ đã tính được.</div>';
+          return;
+        }
+
+        const trueT = t5.T;
+        const trueV = t5.v;
+        const trueL = trueV * trueT;
+
+        const errT = (Math.abs(inT - trueT) / trueT) * 100;
+        const errV = (Math.abs(inV - trueV) / trueV) * 100;
+        const errL = (Math.abs(inL - trueL) / trueL) * 100;
+
+        // Kiểm tra xem HS có lỡ chia cho N thay vì N-1 không
+        let hintN = '';
+        if (t5.nCrests >= 3 && t5.tLastA !== null && t5.tStartA !== null) {
+          const dtA = t5.tLastA - t5.tStartA;
+          const wrongT = dtA / t5.nCrests;
+          if (Math.abs(inT - wrongT) / wrongT < 0.06 && errT > 8) {
+            hintN = `<br/>⚠️ <strong>Gợi ý:</strong> Có vẻ em đã chia Δt cho <strong>N (${t5.nCrests})</strong> thay vì <strong>N − 1 (${t5.nCrests - 1})</strong> chu kì!`;
+          }
+        }
+
+        const isGood = errT <= 10 && errV <= 10 && errL <= 15;
+        fb.innerHTML = `
+          <div class="info-box ${isGood ? 'success' : 'warning'}">
+            <strong>Kết quả đối chiếu thông số thực:</strong><br/>
+            • T thực = <strong>${trueT.toFixed(2)} s</strong> (Sai số: ${errT.toFixed(1)}%)<br/>
+            • v thực = <strong>${trueV.toFixed(2)} m/s</strong> (Sai số: ${errV.toFixed(1)}%)<br/>
+            • λ thực = <strong>${trueL.toFixed(2)} m</strong> (Sai số: ${errL.toFixed(1)}%)
+            ${hintN}
+          </div>`;
+      });
+
+      function updateAndRenderT5(dt) {
+        const lambda = t5.v * t5.T;
+        const xA_m = 6; // Cọc A cách mép trái 6 m
+        const xB_m = xA_m + t5.s;
+
+        if (dt > 0) {
+          const phA_prev = (t5.t / t5.T) - (xA_m / lambda) - 0.25;
+          const phB_prev = (t5.t / t5.T) - (xB_m / lambda) - 0.25;
+          t5.t += dt;
+          const phA_now = (t5.t / t5.T) - (xA_m / lambda) - 0.25;
+          const phB_now = (t5.t / t5.T) - (xB_m / lambda) - 0.25;
+
+          if (Math.floor(phA_now) > Math.floor(phA_prev)) t5.splashA = 1.0;
+          if (Math.floor(phB_now) > Math.floor(phB_prev)) t5.splashB = 1.0;
+
+          t5.splashA = Math.max(0, t5.splashA - dt * 2.2);
+          t5.splashB = Math.max(0, t5.splashB - dt * 2.2);
+
+          if (t5.abRunning) {
+            t5.abTime += dt;
+            document.getElementById('t5-step2-time').textContent = t5.abTime.toFixed(2) + ' s';
+          }
+        }
+
+        const { ctx, w, h } = setupCanvas(t5.canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Bầu trời sáng
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+        skyGrad.addColorStop(0, '#E0F2FE');
+        skyGrad.addColorStop(1, '#F8FAFC');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h * 0.55);
+
+        const maxMeters = 32; // tổng chiều ngang cảnh biển (m)
+        const shoreStartM = 27.5;
+        const pxPerM = w / maxMeters;
+        const waterY = h * 0.56;
+        const ampPx = t5.A * 34;
+
+        // Vẽ bờ cát / bờ kè bên phải
+        const shoreX = shoreStartM * pxPerM;
+        ctx.fillStyle = '#FDE68A';
+        ctx.beginPath();
+        ctx.moveTo(shoreX - 18, h);
+        ctx.lineTo(shoreX + 10, waterY - 12);
+        ctx.lineTo(w, waterY - 22);
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#92400E';
+        ctx.font = '700 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Bờ an toàn', (shoreX + w) / 2 + 4, waterY - 28);
+
+        // Vẽ mặt nước có sóng chạy từ trái vào bờ
+        const uAtM = (xm) => {
+          const damp = xm > shoreStartM - 2 ? Math.max(0.1, 1 - (xm - (shoreStartM - 2)) / 3) : 1;
+          return damp * Math.sin(2 * Math.PI * (t5.t / t5.T - xm / lambda));
+        };
+
+        const seaGrad = ctx.createLinearGradient(0, waterY - ampPx, 0, h);
+        seaGrad.addColorStop(0, 'rgba(14, 165, 233, 0.55)');
+        seaGrad.addColorStop(1, 'rgba(27, 54, 93, 0.65)');
+
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let i = 0; i <= 200; i++) {
+          const xm = (i / 200) * shoreStartM;
+          const px = xm * pxPerM;
+          const py = waterY - uAtM(xm) * ampPx;
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(shoreX, h);
+        ctx.closePath();
+        ctx.fillStyle = seaGrad;
+        ctx.fill();
+
+        // Đường mặt nước
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const xm = (i / 200) * shoreStartM;
+          const px = xm * pxPerM;
+          const py = waterY - uAtM(xm) * ampPx;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Đánh dấu 1 ngọn sóng màu vàng chạy tuần hoàn qua vùng quan sát
+        if (t5.markCrest) {
+          const cycleMeters = Math.max(shoreStartM, lambda * 3);
+          const crestX = ((t5.v * t5.t + 0.25 * lambda) % cycleMeters);
+          if (crestX >= 0.5 && crestX <= shoreStartM - 0.5) {
+            const cx = crestX * pxPerM;
+            const cy = waterY - uAtM(crestX) * ampPx;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+            ctx.fillStyle = '#FACC15';
+            ctx.fill();
+            ctx.strokeStyle = '#B45309';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+
+        // Vẽ 2 cọc mốc A và B
+        const drawStake = (xm, label, splash) => {
+          const sx = xm * pxPerM;
+          const sy = waterY - uAtM(xm) * ampPx;
+          ctx.save();
+          ctx.fillStyle = '#78350F';
+          ctx.fillRect(sx - 4, waterY - 62, 8, h - (waterY - 62));
+          ctx.fillStyle = '#1B365D';
+          ctx.beginPath();
+          ctx.roundRect(sx - 24, waterY - 88, 48, 22, 6);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, sx, waterY - 73);
+
+          // Hiệu ứng vòng sáng khi ngọn sóng chạm cọc
+          if (splash > 0.05) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, 10 + (1 - splash) * 20, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(250, 204, 21, ${splash})`;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        drawStake(xA_m, 'Cọc A', t5.splashA);
+        drawStake(xB_m, 'Cọc B', t5.splashB);
+
+        // Mũi tên khoảng cách s giữa Cọc A và Cọc B
+        const ax = xA_m * pxPerM;
+        const bx = xB_m * pxPerM;
+        const barY = waterY - 106;
+        drawDoubleArrow(ctx, ax, barY, bx, barY, '#EF4444', 2.2, 7);
+        ctx.fillStyle = '#DC2626';
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`s = ${t5.s} m`, (ax + bx) / 2, barY - 8);
+
+        // Mũi tên hướng truyền sóng
+        drawArrow(ctx, 20, 34, 110, 34, '#0284C7', 2.4, 8);
+        ctx.fillStyle = '#1B365D';
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Chiều truyền sóng vào bờ', 20, 22);
+      }
+
+      // =========================================================================
+      // VÒNG LẶP ANIMATION CHÍNH (CHỈ CHẠY TAB ĐANG MỞ)
+      // =========================================================================
+      function renderActiveTab(dt) {
+        if (activeTab === 1) updateAndRenderT1(dt);
+        else if (activeTab === 2) updateAndRenderT2(dt);
+        else if (activeTab === 3) updateAndRenderT3(dt);
+        else if (activeTab === 4) renderT4();
+        else if (activeTab === 5) updateAndRenderT5(dt);
+      }
+
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        renderActiveTab(dt);
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', () => renderActiveTab(0));
+      window.onload = function () {
+        lastFrameTime = performance.now();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
